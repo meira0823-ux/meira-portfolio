@@ -155,6 +155,15 @@
   .quick-note { font-size:12px; color:var(--muted); font-weight:300; }
   .quick-pill { margin-top:4px; display:inline-block; font-size:10px; color:var(--terra); border:0.5px solid rgba(232,131,90,0.3); padding:2px 8px; border-radius:20px; width:fit-content; }
 
+  .quick-card { position:relative; cursor:pointer; }
+  .quick-card.open { border-color:rgba(61,107,142,0.3); background:rgba(255,255,255,0.8); }
+  .quick-arrow { position:absolute; top:16px; right:18px; font-size:12px; color:var(--muted); transition:transform 0.25s,color 0.2s; user-select:none; }
+  .quick-card.open .quick-arrow { transform:rotate(180deg); color:var(--terra); }
+  .quick-grid:has(.quick-card.open) { align-items:start; }
+  .quick-body { overflow:hidden; max-height:0; opacity:0; transition:max-height 0.35s ease,opacity 0.25s ease; }
+  .quick-card.open .quick-body { max-height:500px; opacity:1; }
+  .quick-body-inner { border-top:0.5px solid var(--line); margin-top:12px; padding-top:16px; display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+
   /* ── SKILLS ── */
   #skills { background: var(--warm-white); border-top: 0.5px solid var(--line); }
   .skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
@@ -264,6 +273,8 @@
     .feat-card.open .feat-body { max-height: 900px; }
 
     .quick-grid { grid-template-columns: 1fr; }
+    .quick-body-inner { grid-template-columns: 1fr; gap: 16px; }
+    .quick-card.open .quick-body { max-height: 700px; }
     .skills-grid { grid-template-columns: 1fr; }
     .skill-card.open .skill-body { max-height: 400px; }
 
@@ -479,10 +490,30 @@
   </div>
   <div class="quick-label">其他專案</div>
   <div class="quick-grid">
-    <div class="quick-card"><div class="quick-tag">公部門合作</div><div class="quick-title">仲夏節 × 交通部觀光署</div><div class="quick-note">iRent 首次與政府單位合作，全台巡迴品牌露出；另開發台南觀旅局、嘉義文觀局等合作</div><span class="quick-pill">品牌公信力提升</span></div>
-    <div class="quick-card"><div class="quick-tag">電商運營</div><div class="quick-title">線上旅展方案</div><div class="quick-note">定價策略、媒體佈局、系統設定與跨部門執行全程統籌</div><span class="quick-pill">業績成長近 25%</span></div>
-    <div class="quick-card"><div class="quick-tag">大型展覽</div><div class="quick-title">CARS 玩具總動員</div><div class="quick-note">首次全體驗遊戲區型態，與迪士尼、野獸國合作</div><span class="quick-pill">23 天 15 萬人次</span></div>
-    <div class="quick-card"><div class="quick-tag">門市統籌</div><div class="quick-title">木棉花銀河指揮部</div><div class="quick-note">參與首家動漫直營門市從 0 到 1 建置，協調多品牌合作</div><span class="quick-pill">12 家廠商聯合</span></div>
+    <div class="quick-card" onclick="toggleQuick(this)"><span class="quick-arrow">▾</span><div class="quick-tag">公部門合作</div><div class="quick-title">仲夏節 × 交通部觀光署</div><div class="quick-note">iRent 首次與政府單位合作，全台巡迴品牌露出；另開發台南觀旅局、嘉義文觀局等合作</div><span class="quick-pill">品牌公信力提升</span>
+      <div class="quick-body"><div class="quick-body-inner">
+        <div class="fb-col"><div class="fb-col-label">我的角色</div><ul><li>全新開發公部門合作，協力推廣在地旅遊</li><li>促成和雲首次成為交通部觀光署（2024 台灣仲夏節）合作夥伴</li><li>另有台南觀旅局、嘉義文觀局等公部門合作</li></ul></div>
+        <div class="fb-col"><div class="fb-col-label">成果</div><div class="fb-result"><strong>首次政府單位合作</strong>於全台各地點巡迴露出品牌，極大化品牌知名度</div></div>
+      </div></div>
+    </div>
+    <div class="quick-card" onclick="toggleQuick(this)"><span class="quick-arrow">▾</span><div class="quick-tag">電商運營</div><div class="quick-title">線上旅展方案</div><div class="quick-note">定價策略、媒體佈局、系統設定與跨部門執行全程統籌</div><span class="quick-pill">業績成長近 25%</span>
+      <div class="quick-body"><div class="quick-body-inner">
+        <div class="fb-col"><div class="fb-col-label">我的角色</div><ul><li>方案擬定與定價策略</li><li>系統設定</li><li>整合內外部媒體資源，規劃媒體佈局</li><li>統籌跨部門執行</li></ul></div>
+        <div class="fb-col"><div class="fb-col-label">成果</div><div class="fb-result"><strong>業績成長近 25%</strong>較去年成長近 25% 業績</div></div>
+      </div></div>
+    </div>
+    <div class="quick-card" onclick="toggleQuick(this)"><span class="quick-arrow">▾</span><div class="quick-tag">大型展覽</div><div class="quick-title">CARS 玩具總動員</div><div class="quick-note">首次全體驗遊戲區型態，與迪士尼、野獸國合作</div><span class="quick-pill">23 天 15 萬人次</span>
+      <div class="quick-body"><div class="quick-body-inner">
+        <div class="fb-col"><div class="fb-col-label">我的角色</div><ul><li>主導體驗型特展，首次以全體驗遊戲區型態呈現</li><li>整合品牌合作（迪士尼、野獸國）</li><li>規劃展場動線與現場執行</li></ul></div>
+        <div class="fb-col"><div class="fb-col-label">成果</div><div class="fb-result"><strong>23 天 15 萬人次</strong>帶動全館業績成長近 10%</div></div>
+      </div></div>
+    </div>
+    <div class="quick-card" onclick="toggleQuick(this)"><span class="quick-arrow">▾</span><div class="quick-tag">門市統籌</div><div class="quick-title">木棉花銀河指揮部</div><div class="quick-note">參與首家動漫直營門市從 0 到 1 建置，協調多品牌合作</div><span class="quick-pill">12 家廠商聯合</span>
+      <div class="quick-body"><div class="quick-body-inner">
+        <div class="fb-col"><div class="fb-col-label">我的角色</div><ul><li>參與首家直營門市從 0 到 1 建置</li><li>協調多品牌合作、場域規劃、預算與專案進度</li><li>參與門市營運 SOP 建立及人員訓練</li></ul></div>
+        <div class="fb-col"><div class="fb-col-label">成果</div><div class="fb-result"><strong>12 家廠商聯合</strong>首家動漫直營實體門市從 0 到 1 建置</div></div>
+      </div></div>
+    </div>
   </div>
 </section>
 
@@ -575,6 +606,10 @@
   }
   function toggleSkill(card) {
     document.querySelectorAll('.skill-card').forEach(function(c) { if (c !== card) c.classList.remove('open'); });
+    card.classList.toggle('open');
+  }
+  function toggleQuick(card) {
+    document.querySelectorAll('.quick-card').forEach(function(c) { if (c !== card) c.classList.remove('open'); });
     card.classList.toggle('open');
   }
   window.addEventListener('scroll', function() {
